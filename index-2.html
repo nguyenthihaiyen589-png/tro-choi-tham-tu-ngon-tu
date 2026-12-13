@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thám tử ngôn từ – Bí ẩn thành phố Văn Chương</title>
+<meta name="claude:search" content="Trò chơi Tiếng Việt lớp 3 luyện dấu câu, viết hoa, tránh lặp từ và viết đoạn văn. Học sinh phá án qua sáu khu vực, nhận huy hiệu.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#dff1fb;--card:#fff;--ink:#173052;--line:#a9cbe0;--hi:#ffdf5d;--ok:#1b7f4b;--bad:#c2303a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1b2d;--card:#1a2a44;--ink:#eaf3ff;--line:#3b5578;--hi:#6d5900;--ok:#69d69d;--bad:#ff8a90}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1b2d;--card:#1a2a44;--ink:#eaf3ff;--line:#3b5578;--hi:#6d5900;--ok:#69d69d;--bad:#ff8a90}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:1.7rem;margin:0}h2{font-size:1.25rem;margin:4px 0 10px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+button,select,input,textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:7px 12px}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}
+.on{background:var(--hi)}
+textarea{width:100%;min-height:120px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.map{display:grid;gap:10px}.map button{text-align:left;padding:14px}
+.text{font-size:1.25rem;line-height:2.6}
+.w{padding:5px 2px;border:0;background:none;border-bottom:2px dotted var(--line);border-radius:0}
+.w.err{background:var(--hi);animation:s .4s 2}
+@keyframes s{50%{transform:translateX(4px)}}
+#msg{font-weight:600;white-space:pre-wrap}
+table{border-collapse:collapse;width:100%}td{border:1px solid var(--line);padding:6px}
+body{font-family:"Baloo 2",system-ui,sans-serif;font-size:18px;background:linear-gradient(var(--bg),var(--bg2) 75%) fixed}
+:root{--bg2:#d9f5d0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg2:#14302a}}
+:root[data-theme=dark]{--bg2:#14302a}
+button{box-shadow:0 4px 0 var(--line);font-weight:700}button:active{transform:translateY(3px);box-shadow:none}
+.w{box-shadow:none;font-weight:500}
+.card{border-radius:24px;animation:pop .35s}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.hero{text-align:center;border-radius:28px;padding:14px;background:linear-gradient(135deg,#5b3fd1,#d93f87);color:#fff}
+.hero h1{font-size:clamp(2rem,9vw,3rem);line-height:1.2}
+.town{font-size:2.2rem;display:flex;justify-content:space-around}
+.town span{animation:bob 2s ease-in-out infinite}.town span:nth-child(even){animation-delay:1s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.bar{height:14px;border-radius:9px;background:var(--card);border:2px solid var(--line);overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:#f7b500}
+.map{gap:16px}
+.map button{display:flex;gap:14px;align-items:center;width:88%;border-radius:24px;color:#14233f;border:3px solid #fff;background:var(--c)}
+.map button:nth-child(even){justify-self:end}
+.map .ic{font-size:2.8rem}
+.big{width:100%;font-size:1.3rem;background:#ffd93d;color:#14233f;border-color:#fff}
+.bubble{background:var(--card);border:3px solid #f7b500;border-radius:20px;padding:10px 16px;margin:10px 0}
+mark{background:var(--hi);color:inherit;border-radius:4px}
+.fx{position:fixed;top:0;font-size:1.8rem;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(100vh) rotate(360deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.fx{display:none}}
+.w{border:0;padding:2px 3px}.w.on,.w.err{background:var(--hi);border-radius:8px}
+.box{width:56px;height:56px;padding:0;vertical-align:middle;font-size:2.2rem;line-height:1;background:#fff;color:#14233f;border:4px solid #e8590c;border-radius:14px;box-shadow:0 4px 0 #a63f06}
+.box.on{background:#ffd93d}.box.err{background:#ffb3b8;border-color:#c2303a}
+.pick button{min-width:64px;min-height:64px;font-size:1.9rem;border-color:#2563eb;box-shadow:0 4px 0 #1b47a8}
+</style>
+</head>
+<body><main><div id="app"></div></main>
+<script>
+const $=id=>document.getElementById(id),app=$('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={name:'',face:'👧',done:[],miss:{},all:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('tt3')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tt3',JSON.stringify(S))}catch(e){}};
+
+// e: sửa trực tiếp [tên, đề, các đáp án, tuỳ chọn]
+const g5a='Em rất yêu quý bà ngoại của em. Bà có mái tóc bạc phơ. Đôi mắt bà rất hiền từ. Mỗi tối, bà thường kể chuyện cổ tích cho em nghe. Em mong bà luôn khỏe mạnh.';
+const g5=[g5a,g5a.replace('phơ. Đôi','phơ, đôi')];
+const AREAS=[
+{icon:'🏫',place:'Trường học',name:'Những dấu câu mất tích',badge:'🔵 Bậc thầy dấu chấm',tasks:[
+ {t:'e',h:'Ai đã lấy mất dấu câu?',q:'Nhà em có nuôi một chú mèo Chú có bộ lông trắng muốt Đôi mắt chú tròn xoe như hai viên bi Em rất yêu quý chú mèo của mình',a:['Nhà em có nuôi một chú mèo. Chú có bộ lông trắng muốt. Đôi mắt chú tròn xoe như hai viên bi. Em rất yêu quý chú mèo của mình.'],box:1},
+ {t:'e',h:'Kính lúp thần kì: đặt dấu và viết hoa',q:'Em có một chiếc cặp sách chiếc cặp có màu hồng phía trước cặp có hình một chú thỏ xinh xắn em rất thích chiếc cặp của mình',a:['Em có một chiếc cặp sách. Chiếc cặp có màu hồng. Phía trước cặp có hình một chú thỏ xinh xắn. Em rất thích chiếc cặp của mình.']},
+ {t:'e',h:'Dấu câu giả mạo',q:'Sáng nay. mẹ đưa em đến trường? Sân trường thật nhộn nhịp. Bạn Lan chạy đến hỏi em: “Hôm nay bạn có mang theo truyện không!”',a:['Sáng nay, mẹ đưa em đến trường. Sân trường thật nhộn nhịp. Bạn Lan chạy đến hỏi em: “Hôm nay bạn có mang theo truyện không?”'],ask:['Vì sao con dùng dấu chấm hỏi ở cuối lời của bạn Lan?',['Vì đây là câu hỏi.','Vì đây là câu kể.','Vì đây là câu thể hiện cảm xúc.']]},
+ {t:'e',h:'Phòng thu âm bí mật: nghe rồi thêm dấu',q:'Trong cặp em có sách giáo khoa vở bút chì và thước kẻ.',a:['Trong cặp em có sách giáo khoa, vở, bút chì và thước kẻ.'],audio:1},
+ {t:'e',h:'Bác sĩ đoạn văn',q:'em rất yêu quý bà ngoại của em bà có mái tóc bạc phơ, đôi mắt bà rất hiền từ mỗi tối bà thường kể chuyện cổ tích cho em nghe em mong bà luôn khỏe mạnh',a:[...g5,...g5.map(x=>x.replace('tối, bà','tối bà'))]}]},
+{icon:'📚',place:'Thư viện',name:'Bí ẩn những chữ cái',badge:'🟢 Cao thủ viết hoa',tasks:[
+ {t:'e',h:'Tìm chữ cần viết hoa',q:'chủ nhật vừa qua, em được mẹ đưa đến thăm thành phố đà lạt. em rất thích không khí ở nơi đây.',a:['Chủ nhật vừa qua, em được mẹ đưa đến thăm thành phố Đà Lạt. Em rất thích không khí ở nơi đây.'],cap:1}]},
+{icon:'🌳',place:'Công viên',name:'Những từ ngữ sinh đôi',badge:'🟣 Dũng sĩ diệt từ lặp',tasks:[{t:'swap'}]},
+{icon:'🏠',place:'Ngôi nhà bí ẩn',name:'Câu văn chưa trọn vẹn',badge:'🟠 Thợ ghép câu',tasks:[
+ {t:'c',h:'Chiếc bút chì của em…',o:['có màu xanh da trời.','chiếc hộp bút.','và quyển vở.']},
+ {t:'w',h:'… đang tung tăng chạy nhảy ngoài sân.'}]},
+{icon:'🚂',place:'Nhà ga',name:'Chuyến tàu lộn xộn',badge:'🔴 Trưởng tàu mạch lạc',tasks:[{t:'train'}]},
+{icon:'🏰',place:'Lâu đài Văn Chương',name:'Giải cứu đoạn văn',badge:'🏆 Siêu thám tử ngôn từ',tasks:[{t:'free'}]}];
+
+let A,i,task;
+const msg=(t,bad)=>{const m=$('msg');m.textContent=t;m.style.color=bad?'var(--bad)':'var(--ok)'};
+const miss=k=>{S.miss[k]=(S.miss[k]||0)+1;save()};
+function home(){
+ app.innerHTML=`<div class="hero"><div class="town" aria-hidden="true"><span>🏫</span><span>🕵️</span><span>🐶</span><span>👾</span><span>🏰</span></div><h1>Thám tử ngôn từ</h1><div>Rối Rắm đã làm loạn thành phố Văn Chương. Cứu chúng tớ với!</div></div>
+ <div class="bar" role="img" aria-label="Đã phá ${S.done.length} trên 6 bí ẩn"><i style="width:${S.done.length/6*100}%"></i></div>
+ <div class="row"><select id="face" aria-label="Chọn nhân vật">${['👧','👦','🕵️','🐱'].map(f=>`<option${f===S.face?' selected':''}>${f}</option>`).join('')}</select><input id="nm" placeholder="Tên thám tử nhí" value="${esc(S.name)}"></div>
+ <div class="map">${AREAS.map((a,n)=>{const open=S.all||n===0||S.done.includes(n-1)||S.done.includes(n);return `<button data-n="${n}" style="--c:${['#ffd1dc','#cfe4ff','#d5f5c6','#ffe2b8','#e4d6ff','#fff0a6'][n]}"${open?'':' disabled'}><span class="ic">${open?a.icon:'🔒'}</span><span>Bí ẩn ${n+1} · ${a.place}<br><b>${a.name}</b>${S.done.includes(n)?'<br>🚩 '+a.badge:''}</span></button>`}).join('')}</div>
+ <div class="row"><button id="gv">👩‍🏫 Phòng giáo viên</button></div>`;
+ $('nm').oninput=e=>{S.name=e.target.value;save()};$('face').onchange=e=>{S.face=e.target.value;save()};
+ app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{A=+b.dataset.n;i=0;show()});
+ $('gv').onclick=teacher;
+}
+function frame(title,body){
+ app.innerHTML=`<button id="back">🗺️ Bản đồ</button><div class="card"><h2>${esc(title)}</h2>${body}<p id="msg" aria-live="polite"></p><div id="after" class="row"></div></div>`;
+ $('back').onclick=home;scrollTo(0,0);
+}
+function win(extra){
+ msg('⭐ Phá án thành công! '+(extra||''));
+ for(let n=0;n<18;n++){const f=document.createElement('span');f.className='fx';f.textContent=['⭐','🎉','🎈','✨'][n%4];f.style.left=Math.random()*94+'%';f.style.animationDelay=Math.random()*.5+'s';document.body.append(f);setTimeout(()=>f.remove(),2500)}
+ $('after').innerHTML='<button id="next" class="on">Tiếp tục ➜</button>';
+ $('next').onclick=()=>{
+  if(A<0)return home();
+  if(++i<AREAS[A].tasks.length)return show();
+  if(!S.done.includes(A))S.done.push(A);save();
+  frame('Nhận huy hiệu',`<p style="font-size:1.6rem">${esc(S.face+' '+(S.name||'Thám tử nhí'))}<br>${AREAS[A].badge}</p>`);
+ };
+}
+function show(){
+ const a=AREAS[A];task=a.tasks[i];
+ ({e:editor,swap,c:choose,w:write,train,free:()=>room('em có một chiếc hộp bút hộp bút của em rất đẹp hộp bút có màu tím. bên trong hộp bút có bút chì thước kẻ cục tẩy em rất yêu quý hộp bút của em')})[task.t](task);
+}
+function speak(text,rate){
+ const v=window.speechSynthesis&&speechSynthesis.getVoices().find(v=>v.lang.startsWith('vi'));
+ if(!v)return msg('Máy này chưa có giọng đọc tiếng Việt. Nhờ cô đọc giúp nhé!',1);
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=rate;speechSynthesis.speak(u);
+}
+function editor(t){
+ let W=t.q.split(' ').map(w=>{const m=w.match(/^(.*?)([.,?!]?)(”?)$/);return{c:m[1],p:m[2],e:m[3]}}),sel=-1,hist=[],wrong=0;
+ const goal=t.a[0].split(' ');
+ frame(t.h,`<div>🐶 ${t.box?'Bấm vào một ô vuông, rồi chọn dấu câu cho ô đó.':t.cap?'Bấm vào chữ cần viết hoa.':'Bấm vào từ cần sửa, rồi chọn dấu câu hoặc viết hoa.'}</div><div class="text" id="tx"></div><div class="row pick" id="tools"></div>
+ <div class="row">${t.audio?'<button id="say">🔊 Nghe</button><select id="rate" aria-label="Tốc độ"><option value="0.7">Chậm</option><option value="1" selected>Vừa</option></select>':''}<button id="undo">↩️ Hoàn tác</button><button id="chk" class="on">✅ Kiểm tra</button></div>`);
+ const str=()=>W.map(w=>w.c+w.p+w.e).join(' ');
+ const cap=w=>{const k=w.c.search(/\p{L}/u),ch=w.c[k];w.c=w.c.slice(0,k)+(ch===ch.toLowerCase()?ch.toUpperCase():ch.toLowerCase())+w.c.slice(k+1)};
+ const draw=(bad=-1)=>{
+  const cls=n=>(n===sel?' on':'')+(n===bad?' err':'');
+  $('tx').innerHTML=W.map((w,n)=>t.box
+   ?esc(w.c)+(/[.,?!]”?$/.test(goal[n])?` <button class="box${cls(n)}" data-n="${n}" aria-label="Ô dấu câu${w.p?' '+w.p:' trống'}">${w.p}</button>`:'')+esc(w.e)
+   :`<button class="w${cls(n)}" data-n="${n}">${esc(w.c+w.p+w.e)}</button>`).join(' ');
+  $('tx').querySelectorAll('button').forEach(x=>x.onclick=()=>{const n=+x.dataset.n;
+   if(t.cap){hist.push(JSON.stringify(W));cap(W[n])}else sel=n;draw()});
+  $('tools').innerHTML=sel<0?'':['.',',','?','!',...(t.box?[]:['A']),'⌫'].map(m=>`<button data-m="${m}">${m==='A'?'🔠 Viết hoa':m==='⌫'?'🗑️ Xóa':m}</button>`).join('');
+  $('tools').querySelectorAll('button').forEach(x=>x.onclick=()=>{const w=W[sel],m=x.dataset.m;hist.push(JSON.stringify(W));
+   if(m==='A')cap(w);else w.p=m==='⌫'?'':m;
+   if(t.box)sel=-1;draw()});
+ };
+ draw();
+ if(t.audio)$('say').onclick=()=>speak(t.a[0],+$('rate').value);
+ $('undo').onclick=()=>{if(hist.length){W=JSON.parse(hist.pop());sel=-1;draw()}};
+ $('chk').onclick=()=>{
+  const s=str().normalize();
+  if(!t.a.some(a=>a.normalize()===s)){
+   const n=W.findIndex((w,n)=>w.c+w.p+w.e!==goal[n]),g=goal[n],w=W[n];
+   const cap=w.c!==g.replace(/[.,?!]?”?$/,'');miss(cap?'Viết hoa':'Dấu câu');sel=-1;draw(n);
+   return msg('🐶 Bông: '+(cap?'Con xem chữ được tô vàng có cần viết hoa không nhé!':++wrong<3?'Đọc lại chỗ tô vàng: ý này đã trọn vẹn chưa, hay còn đang nói tiếp?':'Manh mối: chỗ tô vàng cần sửa thành “'+g+'”.'),1);
+  }
+  const before=t.q+'\n➜ '+str();
+  if(t.ask){
+   msg(t.ask[0]);$('after').innerHTML=t.ask[1].map(o=>`<button>${o}</button>`).sort(()=>Math.random()-.5).join('');
+   $('after').querySelectorAll('button').forEach(b=>b.onclick=()=>b.textContent===t.ask[1][0]?win():(b.disabled=true));
+  }else win('\nTrước và sau khi sửa:\n'+before);
+ };
+ if(t.audio)$('chk').title='Nghe lại nếu cần';
+}
+function swap(){
+ const o=['Chú mèo','Chú','Miu','Chú ta','Người bạn nhỏ'],sel=()=>`<select aria-label="Từ thay thế">${o.map(x=>`<option>${x}</option>`).join('')}</select>`;
+ frame('Đổi từ để bớt lặp',`<div class="text">Nhà em có một chú mèo tên là Miu. ${sel()} có bộ lông màu trắng. ${sel()} có đôi mắt tròn xoe. ${sel()} rất thích nằm phơi nắng. Em rất yêu ${sel().replace(/>Chú/g,'>chú').replace('>Người','>người')}.</div><button id="chk" class="on">✅ Kiểm tra</button>`);
+ $('chk').onclick=()=>{const v=[...app.querySelectorAll('select')].map(s=>s.value.toLowerCase());
+  if(v.filter(x=>x==='chú mèo').length>1||v.some((x,n)=>x===v[n+1])){miss('Lặp từ');return msg('🐶 Bông: vẫn còn từ lặp lại gần nhau. Con thử đổi nhé!',1)}
+  win('Có nhiều cách đúng. Con đọc to xem đã xuôi tai chưa nhé.')};
+}
+function choose(t){
+ frame(t.h,`<div>Chọn mảnh ghép để câu trọn ý.</div><div class="row">${t.o.map((o,n)=>`<button data-n="${n}">… ${o}</button>`).join('')}</div>`);
+ app.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(b.dataset.n==='0')win();else{miss('Câu thiếu ý');msg('Câu vẫn chưa cho biết bút chì thế nào.',1)}});
+}
+function write(t){
+ frame(t.h,'<input id="in" aria-label="Phần còn thiếu" placeholder="Ai? Con gì?" style="width:100%"><p><button id="chk" class="on">Ghép câu</button></p>');
+ $('chk').onclick=()=>{const v=$('in').value.trim();if(!v)return msg('Con điền người hoặc con vật vào nhé.',1);win(`\n“${v} đang tung tăng chạy nhảy ngoài sân.”\nCon tự đọc lại xem câu có nghĩa không nhé.`)};
+}
+function train(){
+ const C=['Em rất yêu quý chiếc bút này.','Nhân dịp sinh nhật, mẹ tặng em một chiếc bút máy.','Mỗi ngày, em đều dùng bút để luyện chữ.','Thân bút có màu xanh biếc.'];let p=[];
+ frame('Xếp toa tàu thành đoạn văn','<div>Chạm vào các toa theo đúng thứ tự.</div><div id="cars"></div><p id="line" class="card">🚂</p><button id="re">↩️ Xếp lại</button>');
+ const draw=()=>{$('cars').innerHTML=C.map((c,n)=>`<p><button data-n="${n}"${p.includes(n)?' disabled':''}>🚃 ${c}</button></p>`).join('');$('line').textContent='🚂 '+p.map(n=>C[n]).join(' ');
+  $('cars').querySelectorAll('button').forEach(b=>b.onclick=()=>{p.push(+b.dataset.n);draw();if(p.length<4)return;if(p.join('')==='1320')win('Đoàn tàu chuyển bánh 🚂💨');else{miss('Sắp xếp ý');msg('Thử nghĩ: có bút từ đâu → bút trông thế nào → dùng ra sao → cảm xúc.',1)}})};
+ $('re').onclick=()=>{p=[];draw();msg('')};draw();
+}
+function room(text){
+ frame('Thử thách cuối: viết lại đoạn văn',`<div class="bubble">🐶 Tìm lỗi thiếu dấu, viết hoa, lặp từ rồi viết lại theo cách của bạn nhé!</div><textarea id="t" aria-label="Đoạn văn"></textarea><div class="row"><button id="fin" class="on">✅ Con đã sửa xong</button></div>`);
+ $('t').value=text;
+ $('fin').onclick=()=>{const v=$('t').value.trim();
+  if(v===text||!/^\p{Lu}/u.test(v)||!/[.!?]$/.test(v)||(v.match(/[.!?]/g)||[]).length<3||(v.match(/hộp bút/gi)||[]).length>3)return msg('Bạn soát lại: chia ít nhất 3 câu, viết hoa đầu đoạn, có dấu kết thúc và bớt lặp “hộp bút”.',1);
+  win('Hãy đọc đoạn văn cho cô hoặc bạn nghe nhé.')};
+}
+function teacher(){
+ frame('Phòng giáo viên',`<label><input type="checkbox" id="all"${S.all?' checked':''}> Mở tất cả bí ẩn</label>
+ <p>Nhập đoạn văn đúng (đã ẩn thông tin cá nhân). Trò chơi sẽ xóa dấu câu và chữ hoa để tạo bài tập.</p><textarea id="src" aria-label="Đoạn văn chuẩn"></textarea><p><button id="mk" class="on">Tạo hồ sơ bí ẩn</button></p>
+ <h2>Lỗi ghi nhận trên máy này</h2><table>${Object.entries(S.miss).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${+v} lần</td></tr>`).join('')||'<tr><td>Chưa có dữ liệu</td></tr>'}</table><p><button id="rs">Xóa tiến trình cho học sinh mới</button></p>`);
+ $('all').onchange=e=>{S.all=e.target.checked;save()};
+ $('mk').onclick=()=>{const v=$('src').value.trim().replace(/\s+/g,' ').replace(/ ([.,?!])/g,'$1');if(!v)return msg('Cô nhập đoạn văn trước ạ.',1);A=-1;editor({h:'Hồ sơ của cô giáo',q:v.toLowerCase().replace(/[.,?!]/g,''),a:[v]})};
+ $('rs').onclick=()=>{S={name:'',face:'👧',done:[],miss:{},all:S.all};save();teacher()};
+}
+home();
+</script>
+</body>
+</html>
